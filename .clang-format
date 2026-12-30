@@ -1,0 +1,55 @@
+# Project style: 4-space LLVM style with hand-written formatting conventions
+# (method chains, comment wrapping, include order) preserved where possible.
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++20
+
+# Indentation and layout
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 80
+PointerAlignment: Left
+BreakBeforeBraces: Attach
+BreakTemplateDeclarations: Yes
+AlignAfterOpenBracket: Align
+AlignOperands: Align
+IndentCaseLabels: true
+IndentRequiresClause: true
+RequiresClausePosition: OwnLine
+
+# Preserve concise inline functions/lambdas, but never split long strings
+AllowShortFunctionsOnASingleLine: All
+AllowShortLambdasOnASingleLine: All
+BreakStringLiterals: false
+
+# Constructor initializers: one per line only when they do not fit
+PackConstructorInitializers: CurrentLine
+
+# Prefer breaking fluent call chains before member accesses rather than
+# collapsing the whole chain onto one line.
+PenaltyBreakBeforeMemberAccess: 150
+PenaltyBreakAssignment: 300
+PenaltyReturnTypeOnItsOwnLine: 10000
+
+# Keep `requires (` spacing for parenthesized requires-clauses, while keeping
+# `requires Concept` and requires-expressions as written.
+SpaceBeforeParens: Custom
+SpaceBeforeParensOptions:
+  AfterControlStatements: true
+  AfterForeachMacros: true
+  AfterFunctionDefinitionName: false
+  AfterFunctionDeclarationName: false
+  AfterIfMacros: true
+  AfterNot: false
+  AfterOverloadedOperator: false
+  AfterPlacementOperator: true
+  AfterRequiresInClause: true
+  AfterRequiresInExpression: false
+  BeforeNonEmptyParentheses: false
+
+# Keep the project's existing include order and comment layout
+SortIncludes: Never
+IncludeBlocks: Preserve
+ReflowComments: false
+FixNamespaceComments: false
